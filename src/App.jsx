@@ -5,7 +5,6 @@ import Cursor from './components/Cursor'
 import Nav from './components/Nav'
 import Hero from './components/Hero'
 import Work from './components/Work'
-import Ring from './components/Ring'
 import Cases from './components/Cases'
 import Journey from './components/Journey'
 import Skills from './components/Skills'
@@ -42,7 +41,6 @@ export default function App() {
       <main>
         <Hero ready={ready} />
         <Work />
-        <Ring />
         <Cases />
         <Journey />
         <Skills />

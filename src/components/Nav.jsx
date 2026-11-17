@@ -14,6 +14,7 @@ const links = [
 export default function Nav() {
   const [active, setActive] = useState('')
   const [light, setLight] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
 
   useEffect(() => {
     const onScroll = () => {
@@ -25,6 +26,7 @@ export default function Nav() {
         if (el && el.getBoundingClientRect().top < window.innerHeight * 0.45) cur = id
       }
       setActive(cur)
+      setScrolled(h.scrollTop > 40)
       // switch nav colors while a light section sits under it
       const y = 40
       setLight([...document.querySelectorAll('[data-light]')].some((el) => {
@@ -41,7 +43,7 @@ export default function Nav() {
   const go = (e, id) => { e.preventDefault(); scrollTo(id) }
 
   return (
-    <header className={`nav ${light ? 'on-light' : ''}`}>
+    <header className={`nav ${light ? 'on-light' : ''} ${scrolled ? 'scrolled' : ''}`}>
       <a href="#top" className="logo" onClick={(e) => go(e, '#top')} aria-label="Back to top">
         {profile.shortName}<span className="dot">.</span>
       </a>

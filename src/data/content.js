@@ -104,9 +104,9 @@ export const projects = [
     problem:
       'Healthcare ops questions span dense policy PDFs and structured patient records, and a general LLM can’t prove which parts of its answer are grounded.',
     approach:
-      'A deterministic LangGraph router sends each question to policy RAG, bounded FHIR/claims tools, or both. Hybrid BM25 + dense retrieval with reciprocal rank fusion and a cross-encoder reranker; every citation is checked against retrieved evidence.',
+      'A deterministic LangGraph router sends each question to policy RAG, bounded FHIR/claims tools, or both. Hybrid BM25 + dense retrieval with reciprocal rank fusion and a cross-encoder reranker; every citation is checked against retrieved evidence. Synthetic data only, zero real patient records.',
     result:
-      'Hit@1 0.96 / MRR@5 0.98 on the dev set. On a held-out set, reranking lifts MRR@5 from 0.78 to 0.83. 1,171 automated tests and 6 CI gates per commit. Synthetic data only, zero real patient records.',
+      'Hit@1 0.96 on the dev set, and reranking lifts held-out MRR@5 from 0.78 to 0.83. 1,171 automated tests run on every commit.',
     tags: ['LangGraph', 'FastAPI', 'Next.js', 'Qdrant', 'PostgreSQL', 'Playwright'],
     link: 'https://github.com/churnika67/careflow-ai',
     live: 'https://careflow-ai-beryl.vercel.app',
@@ -122,9 +122,9 @@ export const projects = [
     problem:
       'Money systems fail in the gaps: two transfers touching the same account at once, a retried request, a message sent twice.',
     approach:
-      'Spring Boot 3 / Java 21 services behind a Spring Cloud Gateway (JWT, per-user Redis rate limits). Transactional outbox to Kafka with idempotent consumers and a dead-letter topic. Next.js customer app and an Angular 17 admin console with a live chaos-test panel.',
+      'Spring Boot 3 / Java 21 services behind a Spring Cloud Gateway (JWT, per-user Redis rate limits). Transactional outbox to Kafka with idempotent consumers and a dead-letter topic. Next.js customer app and an Angular 17 admin console with a live chaos-test panel. A locking benchmark showed 603 tps with pessimistic locking against 132 tps with optimistic.',
     result:
-      'A chaos harness fires 10,000 concurrent transfers on 200 virtual threads. It found and I fixed 2 concurrency bugs; zero money created, lost or duplicated. Pessimistic locking hit 603 tps vs 132 tps optimistic.',
+      '10,000 concurrent transfers in a chaos test, 2 concurrency bugs found and fixed, and zero money lost or duplicated.',
     tags: ['Java 21', 'Spring Boot', 'Kafka', 'Redis', 'PostgreSQL', 'Angular', 'Next.js'],
     live: 'https://ledgerguard-web.vercel.app',
     visual: 'ledger',
@@ -141,7 +141,7 @@ export const projects = [
     approach:
       'ResNet-18 plane classifier on FETAL_PLANES_DB, a U-Net head segmenter on HC18 with an OpenCV ellipse fit, landmark detection for BPD/OFD, Grad-CAM for interpretability, and an ONNX Runtime FastAPI service.',
     result:
-      '93.1% accuracy / 0.924 macro F1 on 5,271 held-out images. Dice 0.962 and 2.49 mm head-circumference error with test-time augmentation. 3.4 ms per frame on CPU.',
+      '93.1% accuracy on 5,271 test images, 0.962 Dice, 2.49 mm head-circumference error, and 3.4 ms per frame on CPU.',
     tags: ['PyTorch', 'OpenCV', 'U-Net', 'Grad-CAM', 'ONNX', 'FastAPI'],
     link: 'https://github.com/churnika67/fetalscan',
     images: ['projects/fetalscan-segmentation_examples.webp', 'projects/fetalscan-gradcam.webp'],
@@ -172,9 +172,9 @@ export const projects = [
     problem:
       'Real GPS receivers stream noisy, sometimes corrupted bytes over a serial port. The software has to validate everything and still produce a clean track.',
     approach:
-      'A heap-free C99 core (NMEA GGA/RMC parser, ring buffer, geodesy) wrapped by C++17 classes: a stream decoder, a constant-velocity Kalman filter and a GPS simulator that injects noise and bit errors.',
+      'A heap-free C99 core (NMEA GGA/RMC parser, ring buffer, geodesy) wrapped by C++17 classes: a stream decoder, a constant-velocity Kalman filter and a GPS simulator that injects noise and bit errors. 490+ test checks, clean under Valgrind, ASan and UBSan.',
     result:
-      'Kalman smoothing cut RMS error from 8.51 m to 5.85 m and track-length error from 28.9% to 3.7%. 490+ test checks, clean under Valgrind, ASan and UBSan on GCC and Clang.',
+      'Kalman smoothing cut RMS error from 8.51 m to 5.85 m and track-length error from 28.9% to 3.7%.',
     tags: ['C99', 'C++17', 'CMake', 'Kalman filter', 'Valgrind', 'GitHub Actions'],
     link: 'https://github.com/churnika67/navtrack',
     visual: 'track',
@@ -204,9 +204,7 @@ export const journey = [
 ]
 
 export const skills = [
-  ['Python', 'SQL', 'Java', 'TypeScript', 'JavaScript', 'C', 'C++', 'Scala'],
-  ['FastAPI', 'Spring Boot', 'React', 'Next.js', 'Angular', 'Node.js', 'REST APIs', 'LangGraph', 'LangChain'],
+  ['Python', 'SQL', 'Java', 'TypeScript', 'C++', 'FastAPI', 'Spring Boot', 'React', 'Next.js', 'Angular', 'LangGraph'],
   ['Airflow', 'Spark', 'Kafka', 'Iceberg', 'dbt', 'Snowflake', 'Databricks', 'PostgreSQL', 'Redis', 'Qdrant'],
-  ['PyTorch', 'TensorFlow', 'Scikit-learn', 'XGBoost', 'LightGBM', 'OpenCV', 'ONNX', 'MLflow', 'RAG', 'LLMs'],
-  ['Docker', 'Kubernetes', 'GitHub Actions', 'Azure', 'AWS S3', 'Linux', 'Git', 'Pytest', 'Playwright'],
+  ['PyTorch', 'Scikit-learn', 'XGBoost', 'OpenCV', 'ONNX', 'MLflow', 'RAG', 'Docker', 'Kubernetes', 'GitHub Actions', 'Azure'],
 ]
