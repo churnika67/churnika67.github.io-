@@ -26,12 +26,16 @@ export default function Nav() {
       }
       setActive(cur)
       // switch nav colors while a light section sits under it
-      const under = document.elementsFromPoint(window.innerWidth / 2, 40)
-      setLight(under.some((n) => n.closest?.('[data-light]')))
+      const y = 40
+      setLight([...document.querySelectorAll('[data-light]')].some((el) => {
+        const r = el.getBoundingClientRect()
+        return r.top <= y && r.bottom >= y && getComputedStyle(el).visibility !== 'hidden'
+      }))
     }
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
+    const id = setInterval(onScroll, 400) // pinned sections move without scrolling the page
+    return () => { window.removeEventListener('scroll', onScroll); clearInterval(id) }
   }, [])
 
   const go = (e, id) => { e.preventDefault(); scrollTo(id) }

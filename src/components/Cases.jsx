@@ -22,7 +22,7 @@ export default function Cases() {
           scrollTrigger: { trigger: next, start: 'top bottom', end: 'top 20%', scrub: true },
         })
       })
-      gsap.from('.more li', { y: 30, opacity: 0, stagger: 0.06, duration: 0.9, ease: 'expo.out', scrollTrigger: { trigger: '.more', start: 'top 85%' } })
+      if (!reduceMotion) gsap.from('.more li', { y: 30, opacity: 0, stagger: 0.06, duration: 0.9, ease: 'expo.out', scrollTrigger: { trigger: '.more', start: 'top 85%' } })
     }, root)
     return () => ctx.revert()
   }, [])

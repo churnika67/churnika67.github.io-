@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { gsap } from '../lib/scroll'
+import { gsap, reduceMotion } from '../lib/scroll'
 import { profile, site } from '../data/content'
 import { track } from '../lib/analytics'
 import Orb from '../three/Orb'
@@ -13,7 +13,7 @@ export default function Contact() {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      gsap.from('.talk .ch', {
+      if (!reduceMotion) gsap.from('.talk .ch', {
         yPercent: 120, rotateX: -80, opacity: 0, stagger: 0.05, duration: 1.3, ease: 'expo.out',
         scrollTrigger: { trigger: '.talk', start: 'top 85%' },
       })

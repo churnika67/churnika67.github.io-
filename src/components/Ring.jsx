@@ -14,7 +14,7 @@ export default function Ring() {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      gsap.from('.ring-head .title', { yPercent: 40, opacity: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: root.current, start: 'top 75%' } })
+      if (!reduceMotion) gsap.from('.ring-head .title', { yPercent: 40, opacity: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: root.current, start: 'top 75%' } })
       if (reduceMotion) return
       gsap.fromTo(ring.current, { rotateY: 40, rotateX: -6 }, {
         rotateY: -(360 - step) - 0.0001,

@@ -29,7 +29,7 @@ export default function Work() {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      gsap.from('.work-head .title', { yPercent: 40, opacity: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: root.current, start: 'top 75%' } })
+      if (!reduceMotion) gsap.from('.work-head .title', { yPercent: 40, opacity: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: root.current, start: 'top 75%' } })
       if (reduceMotion) return
       const dist = () => Math.max(0, track.current.scrollWidth - window.innerWidth + 48)
       const tween = gsap.to(track.current, {
