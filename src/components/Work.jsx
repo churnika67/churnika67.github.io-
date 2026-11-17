@@ -15,6 +15,7 @@ function JobCard({ job, i }) {
       <div className="job-body">
         <p className="job-org">{job.org} <em>· {job.note}</em></p>
         <h3>{job.role}</h3>
+        <p className="job-sum">{job.summary}</p>
         <ul>{job.points.map((p, k) => <li key={k}>{p}</li>)}</ul>
         <div className="tags">{job.tags.map((t) => <span key={t}>{t}</span>)}</div>
       </div>
@@ -30,7 +31,7 @@ export default function Work() {
   useEffect(() => {
     const ctx = gsap.context(() => {
       if (!reduceMotion) gsap.from('.work-head .title', { yPercent: 40, opacity: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: root.current, start: 'top 75%' } })
-      if (reduceMotion) return
+      if (reduceMotion || matchMedia('(max-width: 820px)').matches) return
       const dist = () => Math.max(0, track.current.scrollWidth - window.innerWidth + 48)
       const tween = gsap.to(track.current, {
         x: () => -dist(),

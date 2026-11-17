@@ -49,7 +49,7 @@ export default function Journey() {
 
   const j = journey[active]
   return (
-    <section className="journey" id="journey" ref={root} data-light>
+    <section className="journey" id="journey" ref={root}>
       <div className="wrap journey-grid">
         <div className="dial">
           <svg viewBox="0 0 500 500" aria-hidden="true">

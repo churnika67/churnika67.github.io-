@@ -73,7 +73,7 @@ export default function Hero({ ready }) {
         </h1>
       </div>
 
-      <div className="band" data-light>
+      <div className="band">
         <div className="band-a">
           <p className="band-title">
             {'I build data pipelines, ML systems & software people use.'.split(' ').map((w, i) => (

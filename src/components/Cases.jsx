@@ -53,7 +53,7 @@ export default function Cases() {
   }, [])
 
   return (
-    <section className="cases" id="projects" ref={root} data-light>
+    <section className="cases" id="projects" ref={root}>
       <div className="wrap cases-head">
         <Title>Things I’ve built</Title>
         <p className="side">Five projects, each tested end to end. Open “How it works” for the details.</p>
