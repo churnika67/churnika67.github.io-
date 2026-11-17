@@ -1,74 +1,57 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
+import { scrollTo } from '../lib/scroll'
 import { profile } from '../data/content'
-import { scrollTo, lockScroll, gsap, ScrollTrigger } from '../lib/scroll'
-import { Download } from './Icons'
+import { Magnetic } from './Bits'
 
 const links = [
-  ['Home', '#top'],
-  ['About', '#about'],
-  ['Stack', '#stack'],
-  ['Experience', '#experience'],
+  ['Work', '#work'],
   ['Projects', '#projects'],
+  ['Journey', '#journey'],
+  ['Skills', '#skills'],
   ['Contact', '#contact'],
 ]
 
 export default function Nav() {
-  const [open, setOpen] = useState(false)
-  const [hidden, setHidden] = useState(false)
-  const bar = useRef(null)
+  const [active, setActive] = useState('')
+  const [light, setLight] = useState(false)
 
   useEffect(() => {
-    const st = ScrollTrigger.create({
-      start: 0, end: 'max',
-      onUpdate: (self) => {
-        gsap.set(bar.current, { scaleX: self.progress })
-        setHidden(self.direction === 1 && self.scroll() > 400)
-      },
-    })
-    return () => st.kill()
+    const onScroll = () => {
+      const h = document.documentElement
+      h.style.setProperty('--progress', String(h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight)))
+      let cur = ''
+      for (const [, id] of links) {
+        const el = document.querySelector(id)
+        if (el && el.getBoundingClientRect().top < window.innerHeight * 0.45) cur = id
+      }
+      setActive(cur)
+      // switch nav colors while a light section sits under it
+      const under = document.elementsFromPoint(window.innerWidth / 2, 40)
+      setLight(under.some((n) => n.closest?.('[data-light]')))
+    }
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  useEffect(() => {
-    lockScroll(open)
-    const onKey = (e) => e.key === 'Escape' && setOpen(false)
-    addEventListener('keydown', onKey)
-    return () => removeEventListener('keydown', onKey)
-  }, [open])
-
-  const go = (e, href) => {
-    e.preventDefault()
-    setOpen(false)
-    setTimeout(() => scrollTo(href === '#top' ? document.body : href), open ? 350 : 0)
-  }
+  const go = (e, id) => { e.preventDefault(); scrollTo(id) }
 
   return (
-    <>
-      <div className="progress" ref={bar} />
-      <header className={`nav ${hidden && !open ? 'hidden' : ''}`}>
-        <button className={`menu-btn ${open ? 'open' : ''}`} onClick={() => setOpen(!open)} aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open}>
-          <span />
-        </button>
-        <a href="#top" className="nav-avatar" onClick={(e) => go(e, '#top')} aria-label="Back to top">
-          <img src={profile.photo} alt="" />
-        </a>
-        <div className="nav-right">
-          <a className="btn" href={profile.resume} download={profile.resumeFileName}>
-            Resume <Download />
-          </a>
-        </div>
-      </header>
-      <nav className={`menu ${open ? 'open' : ''}`} aria-hidden={!open}>
-        <ol>
-          {links.map(([label, href]) => (
-            <li key={href}><a href={href} onClick={(e) => go(e, href)} tabIndex={open ? 0 : -1}>{label}</a></li>
-          ))}
-        </ol>
-        <div className="menu-foot">
-          <a href={`mailto:${profile.email}`} tabIndex={open ? 0 : -1}>{profile.email}</a>
-          <a href={profile.socials.github} target="_blank" rel="noreferrer" tabIndex={open ? 0 : -1}>GitHub ↗</a>
-          <a href={profile.socials.linkedin} target="_blank" rel="noreferrer" tabIndex={open ? 0 : -1}>LinkedIn ↗</a>
-        </div>
+    <header className={`nav ${light ? 'on-light' : ''}`}>
+      <a href="#top" className="logo" onClick={(e) => go(e, '#top')} aria-label="Back to top">
+        {profile.shortName}<span className="dot">.</span>
+      </a>
+      <nav className="pill" aria-label="Sections">
+        {links.map(([label, id]) => (
+          <a key={id} href={id} className={active === id ? 'on' : ''} onClick={(e) => go(e, id)}>{label}</a>
+        ))}
       </nav>
-    </>
+      <Magnetic>
+        <a href="#contact" className="cta" onClick={(e) => go(e, '#contact')}>
+          <i className="live" /> {profile.status}
+        </a>
+      </Magnetic>
+      <span className="progress" aria-hidden="true" />
+    </header>
   )
 }

@@ -4,14 +4,12 @@ import Loader from './components/Loader'
 import Cursor from './components/Cursor'
 import Nav from './components/Nav'
 import Hero from './components/Hero'
-import About from './components/About'
-import Statement from './components/Statement'
-import TechStack from './components/TechStack'
-import Experience from './components/Experience'
-import Projects from './components/Projects'
-import Socials from './components/Socials'
+import Work from './components/Work'
+import Ring from './components/Ring'
+import Cases from './components/Cases'
+import Journey from './components/Journey'
+import Skills from './components/Skills'
 import Contact from './components/Contact'
-import useReveal from './hooks/useReveal'
 import { initAnalytics, track } from './lib/analytics'
 
 export default function App() {
@@ -22,17 +20,18 @@ export default function App() {
     window.scrollTo(0, 0)
     initSmoothScroll()
     initAnalytics()
-    // count resume downloads anywhere on the page
     const onClick = (e) => { if (e.target.closest?.('a[download]')) track('resume-download') }
     document.addEventListener('click', onClick)
     return () => document.removeEventListener('click', onClick)
   }, [])
 
   useEffect(() => {
-    if (ready) setTimeout(() => ScrollTrigger.refresh(), 300)
+    if (!ready) return
+    const t = setTimeout(() => ScrollTrigger.refresh(), 300)
+    const onLoad = () => ScrollTrigger.refresh()
+    window.addEventListener('load', onLoad)
+    return () => { clearTimeout(t); window.removeEventListener('load', onLoad) }
   }, [ready])
-
-  useReveal(ready)
 
   return (
     <>
@@ -42,12 +41,11 @@ export default function App() {
       <Nav />
       <main>
         <Hero ready={ready} />
-        <About />
-        <Statement />
-        <TechStack />
-        <Experience />
-        <Projects />
-        <Socials />
+        <Work />
+        <Ring />
+        <Cases />
+        <Journey />
+        <Skills />
         <Contact />
       </main>
     </>

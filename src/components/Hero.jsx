@@ -1,85 +1,99 @@
-import { Suspense, useEffect, useRef, useState } from 'react'
-import { Canvas } from '@react-three/fiber'
-import { EffectComposer, Bloom } from '@react-three/postprocessing'
-import Studio from '../three/Studio'
-import { profile } from '../data/content'
-import { gsap, ScrollTrigger, heroState, reduceMotion } from '../lib/scroll'
-import useInView from '../hooks/useInView'
+import { useEffect, useRef } from 'react'
+import { gsap, reduceMotion, pointer } from '../lib/scroll'
+import { profile, intro } from '../data/content'
+import Orb from '../three/Orb'
 
 export default function Hero({ ready }) {
-  const section = useRef(null)
-  const [viewRef, inView] = useInView('0px')
-  const [lowPower] = useState(() => window.innerWidth < 760)
+  const root = useRef(null)
+  const word = useRef(null)
 
-  // Scroll-driven camera + title
+  // pointer-driven 3D tilt on the big name
   useEffect(() => {
+    if (reduceMotion) return
+    const el = word.current
+    const rx = gsap.quickTo(el, 'rotationX', { duration: 1, ease: 'power3.out' })
+    const ry = gsap.quickTo(el, 'rotationY', { duration: 1, ease: 'power3.out' })
+    const tick = () => { rx(pointer.y * 6); ry(pointer.x * -8) }
+    gsap.ticker.add(tick)
+    return () => gsap.ticker.remove(tick)
+  }, [])
+
+  // scroll choreography: created on mount so pin order matches page order
+  useEffect(() => {
+    if (reduceMotion) return
+    const q = gsap.utils.selector(root)
     const ctx = gsap.context(() => {
-      ScrollTrigger.create({
-        trigger: section.current,
-        start: 'top top',
-        end: 'bottom bottom',
-        scrub: true,
-        onUpdate: (s) => { heroState.progress = s.progress },
+      // the white band swallows the screen, the name sinks away, the orb drifts
+      const mm = gsap.matchMedia()
+      mm.add({ wide: '(min-width: 821px)', narrow: '(max-width: 820px)' }, (c) => {
+        const wide = c.conditions.wide
+        const tl = gsap.timeline({
+          scrollTrigger: { trigger: root.current, start: 'top top', end: '+=160%', scrub: 0.8, pin: true },
+        })
+        tl.to(q('.big'), { yPercent: -40, scale: 0.86, opacity: 0, ease: 'none', duration: 0.5 }, 0)
+          .to(q('.band'), { height: '100%', borderRadius: 0, ease: 'power2.inOut', duration: 0.5 }, 0)
+          .to(q('.band-a'), { y: -60, opacity: 0, duration: 0.25 }, 0.05)
+          .to(q('.hero-orb'), { x: wide ? '-52vw' : '0vw', y: wide ? '6vh' : '-26vh', scale: wide ? 0.62 : 0.6, rotate: 120, ease: 'power1.inOut', duration: 1 }, 0)
+          .fromTo(q('.band-b'), { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.25 }, 0.3)
+          .fromTo(q('.band-b .stmt .wi'), { opacity: 0.12 }, { opacity: 1, stagger: 0.02, duration: 0.1 }, 0.45)
+          .to({}, { duration: 0.15 })
       })
-      const tl = gsap.timeline({
-        scrollTrigger: { trigger: section.current, start: 'top top', end: 'bottom bottom', scrub: 0.6 },
-      })
-      tl.to('.hero-name .ch', { yPercent: -60, opacity: 0, stagger: 0.02, ease: 'power2.in', duration: 0.4 }, 0)
-        .to('.hero-hi, .hero-bottom', { opacity: 0, y: -30, duration: 0.25 }, 0)
-        .to('.hero-flash', { opacity: 1, duration: 0.2 }, 0.8)
-    }, section)
+    }, root)
     return () => ctx.revert()
   }, [])
 
-  // Intro animation after loader
+  // entrance, once the loader lifts
   useEffect(() => {
-    if (!ready || reduceMotion) return
+    if (!ready) return
+    const q = gsap.utils.selector(root)
     const ctx = gsap.context(() => {
-      gsap.from('.hero-name .ch', { yPercent: 120, rotate: 8, opacity: 0, duration: 1.3, ease: 'expo.out', stagger: 0.05, delay: 0.2 })
-      gsap.from('.hero-hi', { opacity: 0, y: 20, duration: 1, delay: 0.3 })
-      gsap.from('.hero-bottom > *', { opacity: 0, y: 30, duration: 1, stagger: 0.1, delay: 0.7 })
-    }, section)
+      gsap.timeline({ defaults: { ease: 'expo.out' } })
+        .from(q('.big .ch'), { yPercent: 120, rotateX: -90, opacity: 0, duration: 1.4, stagger: 0.06 })
+        .from(q('.band'), { yPercent: 100, duration: 1.4 }, 0.25)
+        .from(q('.hero-orb > *'), { scale: 0.2, opacity: 0, rotate: -40, duration: 1.8 }, 0.4)
+        .from(q('.hero-meta > *'), { y: 20, opacity: 0, duration: 1, stagger: 0.08 }, 0.6)
+        .from(q('.band-a .wi'), { yPercent: 110, duration: 1.1, stagger: 0.04 }, 0.7)
+    }, root)
     return () => ctx.revert()
   }, [ready])
 
+  const name = profile.firstName
   return (
-    <section className="hero" id="top" ref={section} aria-label="Intro">
-      <div className="hero-sticky" ref={viewRef}>
-        <div className="hero-canvas" aria-hidden="true">
-          <Canvas
-            shadows={!lowPower}
-            dpr={lowPower ? [1, 1.5] : [1, 2]}
-            frameloop={inView ? 'always' : 'never'}
-            camera={{ position: [0, 1.8, 7], fov: 42, near: 0.1, far: 40 }}
-            gl={{ antialias: true, powerPreference: 'high-performance' }}
-          >
-            <Suspense fallback={null}>
-              <Studio />
-              <EffectComposer disableNormalPass multisampling={0}>
-                <Bloom intensity={1.1} luminanceThreshold={0.55} luminanceSmoothing={0.3} mipmapBlur />
-              </EffectComposer>
-            </Suspense>
-          </Canvas>
-        </div>
-        <div className="hero-vignette" />
-
-        <div className="hero-top">
-          <div className="hero-hi">Hi, I’m</div>
-          <h1 className="hero-name" aria-label={profile.name}>
-            {profile.firstName.toUpperCase().split('').map((c, i) => <span className="ch" key={i} aria-hidden="true">{c}</span>)}
-          </h1>
-        </div>
-
-        <div className="hero-bottom">
-          <div className="hero-roles">
-            <span><span className="dot" />{profile.status}</span>
-            {profile.roles.map((r) => <b key={r}>{r}</b>)}
-          </div>
-          <div className="scroll-cue"><span>Scroll</span><i /></div>
-          <p className="hero-tag">{profile.tagline}</p>
-        </div>
-        <div className="hero-flash" />
+    <section className="hero" id="top" ref={root}>
+      <div className="hero-meta">
+        <span>{profile.roles.join(' · ')}</span>
+        <span>M.S. Data Science · Dec 2026</span>
+        <span>{profile.location}</span>
       </div>
+
+      <div className="big-wrap">
+        <h1 className="big" ref={word} aria-label={profile.name}>
+          {name.split('').map((c, i) => <span className="ch" key={i} aria-hidden="true">{c}</span>)}
+          <span className="ch dot" aria-hidden="true">.</span>
+        </h1>
+      </div>
+
+      <div className="band" data-light>
+        <div className="band-a">
+          <p className="band-title">
+            {'I build data pipelines, ML systems & software people use.'.split(' ').map((w, i) => (
+              <span className="w" key={i}><span className="wi">{w}</span> </span>
+            ))}
+          </p>
+          <p className="band-note">Churnika Marappa Reddy · M.S. Data Science at the University at Buffalo, graduating Dec 2026. Scroll for the magic ↓</p>
+        </div>
+        <div className="band-b">
+          <span className="eyebrow">Hello, I’m Churnika</span>
+          <p className="lead">{intro.lead}</p>
+          <p className="stmt">
+            {intro.statement.split(' ').map((w, i) => (
+              <span className="w" key={i}><span className="wi">{w}</span> </span>
+            ))}
+          </p>
+        </div>
+      </div>
+
+      <Orb className="hero-orb" />
     </section>
   )
 }
