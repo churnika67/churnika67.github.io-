@@ -84,7 +84,7 @@ export default function Hero({ ready }) {
         </div>
         <div className="band-b">
           <figure className="portrait">
-            <img src={profile.photo} alt="Churnika Marappa Reddy" width="480" height="528" />
+            <img src={profile.photo} alt="Churnika Marappa Reddy" width="640" height="640" />
           </figure>
           <div className="band-b-text">
           <span className="eyebrow">Hello, I’m Churnika</span>
