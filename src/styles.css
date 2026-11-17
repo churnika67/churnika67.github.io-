@@ -147,8 +147,11 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .band-a { position: absolute; inset: 0; padding: clamp(24px, 4vw, 48px) var(--gutter); display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
 .band-title { margin: 0; max-width: 15ch; font-family: var(--display); font-weight: 800; letter-spacing: -.045em; line-height: .98; font-size: clamp(32px, 5.2vw, 82px); }
 .band-note { margin: 0; max-width: 46ch; font-size: 14px; color: var(--dark-muted); }
-.band-b { position: absolute; inset: 0; padding: 0 var(--gutter); display: flex; flex-direction: column; justify-content: center; align-items: flex-end; opacity: 0; }
-.band-b > * { width: min(100%, 720px); }
+.band-b { position: absolute; inset: 0; padding: 0 var(--gutter); display: grid; grid-template-columns: minmax(220px, 360px) minmax(0, 720px); justify-content: space-between; align-items: center; gap: clamp(32px, 6vw, 110px); opacity: 0; }
+.band-b-text { min-width: 0; }
+.portrait { position: relative; margin: 0; aspect-ratio: 480 / 528; border-radius: 32px; padding: 3px;
+  background: conic-gradient(from 200deg, var(--pink), var(--violet), var(--blue-2), #7ef0ff, var(--pink)); box-shadow: 0 40px 90px -30px rgba(109,109,255,.55); }
+.portrait img { width: 100%; height: 100%; object-fit: cover; border-radius: 29px; display: block; }
 .band-b .lead { font-size: clamp(16px, 1.4vw, 19px); color: var(--dark-muted); margin: 14px 0 22px; }
 .band-b .stmt { margin: 0; font-family: var(--display); font-weight: 700; letter-spacing: -.035em; line-height: 1.08; font-size: clamp(28px, 3.6vw, 54px); }
 .orb { position: absolute; pointer-events: none; }
@@ -336,7 +339,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .band { height: 50%; }
   .band-a { justify-content: flex-start; gap: 20px; padding-top: 32px; }
   .band-title { font-size: clamp(30px, 8.4vw, 48px); }
-  .band-b { align-items: flex-start; padding-top: 20vh; justify-content: flex-start; }
+  .band-b { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 18px; padding-top: 14vh; }
+  .portrait { width: 116px; border-radius: 22px; }
+  .portrait img { border-radius: 19px; }
   .hero-orb { width: 44vw; right: 2vw; bottom: 47%; }
   .proj { grid-template-columns: 1fr; gap: 24px; }
   .tabs { flex-wrap: nowrap; overflow-x: auto; margin-right: calc(-1 * var(--gutter)); padding-right: var(--gutter); scrollbar-width: none; }

@@ -1,7 +1,7 @@
 // ============================================================
 //  ALL PORTFOLIO CONTENT LIVES HERE.
 //  Edit this file to update text, projects, experience, links.
-//  Images/files go in the /public folder (photo.jpg, resume.pdf).
+//  Images/files go in the /public folder (portrait.webp).
 // ============================================================
 
 export const profile = {
@@ -14,12 +14,9 @@ export const profile = {
   status: 'Open to roles',
   email: 'churnika13@gmail.com',
   phone: '+1 716-440-3872',
-  photo: 'photo.jpg',
-  resume: 'resume.pdf',
-  resumeFileName: 'Churnika_Marappa_Reddy_Resume.pdf',
+  photo: 'portrait.webp',
   socials: {
     github: 'https://github.com/churnika67',
-    linkedin: 'https://www.linkedin.com/in/churnika',
   },
 }
 

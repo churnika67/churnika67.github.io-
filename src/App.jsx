@@ -9,7 +9,7 @@ import Cases from './components/Cases'
 import Journey from './components/Journey'
 import Skills from './components/Skills'
 import Contact from './components/Contact'
-import { initAnalytics, track } from './lib/analytics'
+import { initAnalytics } from './lib/analytics'
 
 export default function App() {
   const [ready, setReady] = useState(false)
@@ -19,9 +19,6 @@ export default function App() {
     window.scrollTo(0, 0)
     initSmoothScroll()
     initAnalytics()
-    const onClick = (e) => { if (e.target.closest?.('a[download]')) track('resume-download') }
-    document.addEventListener('click', onClick)
-    return () => document.removeEventListener('click', onClick)
   }, [])
 
   useEffect(() => {

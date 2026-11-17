@@ -33,7 +33,7 @@ export default function Hero({ ready }) {
         tl.to(q('.big'), { yPercent: -40, scale: 0.86, opacity: 0, ease: 'none', duration: 0.5 }, 0)
           .to(q('.band'), { height: '100%', borderRadius: 0, ease: 'power2.inOut', duration: 0.5 }, 0)
           .to(q('.band-a'), { y: -60, opacity: 0, duration: 0.25 }, 0.05)
-          .to(q('.hero-orb'), { x: wide ? '-52vw' : '0vw', y: wide ? '6vh' : '-26vh', scale: wide ? 0.62 : 0.6, rotate: 120, ease: 'power1.inOut', duration: 1 }, 0)
+          .to(q('.hero-orb'), { x: wide ? '-51vw' : '0vw', y: wide ? '-23vh' : '-30vh', scale: wide ? 0.32 : 0.45, rotate: 120, ease: 'power1.inOut', duration: 1 }, 0)
           .fromTo(q('.band-b'), { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.25 }, 0.3)
           .fromTo(q('.band-b .stmt .wi'), { opacity: 0.12 }, { opacity: 1, stagger: 0.02, duration: 0.1 }, 0.45)
           .to({}, { duration: 0.15 })
@@ -83,6 +83,10 @@ export default function Hero({ ready }) {
           <p className="band-note">Churnika Marappa Reddy · M.S. Data Science at the University at Buffalo, graduating Dec 2026. Scroll for the magic ↓</p>
         </div>
         <div className="band-b">
+          <figure className="portrait">
+            <img src={profile.photo} alt="Churnika Marappa Reddy" width="480" height="528" />
+          </figure>
+          <div className="band-b-text">
           <span className="eyebrow">Hello, I’m Churnika</span>
           <p className="lead">{intro.lead}</p>
           <p className="stmt">
@@ -90,6 +94,7 @@ export default function Hero({ ready }) {
               <span className="w" key={i}><span className="wi">{w}</span> </span>
             ))}
           </p>
+          </div>
         </div>
       </div>
 

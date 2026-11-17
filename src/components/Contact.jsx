@@ -63,7 +63,6 @@ export default function Contact() {
 
   const links = [
     ['Email', profile.email, `mailto:${profile.email}`],
-    ['LinkedIn', 'in/churnika', profile.socials.linkedin],
     ['GitHub', 'churnika67', profile.socials.github],
   ]
 
@@ -82,7 +81,6 @@ export default function Contact() {
           <p className="contact-lead">Hiring for data engineering, ML or software engineering? I graduate in December 2026 and I’m ready to build.</p>
           <div className="contact-ctas">
             <Magnetic><a className="btn blue" href={`mailto:${profile.email}`} onClick={onEmail}>Email me <Arrow /></a></Magnetic>
-            <Magnetic><a className="btn ghost-light" href={profile.resume} download={profile.resumeFileName}>Download resume <Arrow /></a></Magnetic>
           </div>
           <ul className="clinks">
             {links.map(([k, v, href]) => (
