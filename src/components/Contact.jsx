@@ -9,6 +9,19 @@ export default function Contact() {
   const root = useRef(null)
   const [f, setF] = useState({ name: '', email: '', message: '', _honey: '' })
   const [status, setStatus] = useState('idle') // idle | sending | ok | err
+  const [copied, setCopied] = useState(false)
+
+  // Email links: always copy the address too. Inside an embedded preview (an iframe),
+  // mail links can't open, so we only copy there instead of navigating to an error page.
+  const onEmail = (e) => {
+    const embedded = window.self !== window.top
+    if (embedded) e.preventDefault()
+    const done = () => { setCopied(true); setTimeout(() => setCopied(false), 2600) }
+    try {
+      navigator.clipboard.writeText(profile.email).then(done, done)
+    } catch { done() }
+    track('email-click')
+  }
   const set = (k) => (e) => setF({ ...f, [k]: e.target.value })
 
   useEffect(() => {
@@ -68,13 +81,13 @@ export default function Contact() {
         <div className="contact-left">
           <p className="contact-lead">Hiring for data engineering, ML or software engineering? I graduate in December 2026 and I’m ready to build.</p>
           <div className="contact-ctas">
-            <Magnetic><a className="btn blue" href={`mailto:${profile.email}`}>Email me <Arrow /></a></Magnetic>
+            <Magnetic><a className="btn blue" href={`mailto:${profile.email}`} onClick={onEmail}>Email me <Arrow /></a></Magnetic>
             <Magnetic><a className="btn ghost-light" href={profile.resume} download={profile.resumeFileName}>Download resume <Arrow /></a></Magnetic>
           </div>
           <ul className="clinks">
             {links.map(([k, v, href]) => (
               <li key={k}>
-                <a href={href} target={href.startsWith('http') ? '_blank' : undefined} rel="noreferrer">
+                <a href={href} target={href.startsWith('http') ? '_blank' : undefined} rel="noreferrer" onClick={href.startsWith('mailto') ? onEmail : undefined}>
                   <span className="k">{k}</span><span className="v">{v}</span><Arrow />
                 </a>
               </li>
@@ -91,9 +104,11 @@ export default function Contact() {
             {status === 'sending' ? 'Sending…' : 'Send message'}
           </button>
           {status === 'ok' && <p className="fstatus ok" role="status">Thanks! It’s on its way.</p>}
-          {status === 'err' && <p className="fstatus err" role="alert">Couldn’t send right now. <a href={mailto}>Email me directly</a>.</p>}
+          {status === 'err' && <p className="fstatus err" role="alert">Couldn’t send right now. Email me at <a href={mailto} onClick={onEmail} className="sel">{profile.email}</a> (tap to copy).</p>}
         </form>
       </div>
+
+      <div className={`toast ${copied ? 'show' : ''}`} role="status" aria-live="polite">Email copied: {profile.email}</div>
 
       <footer className="footer wrap">
         <span>© {new Date().getFullYear()} {profile.name}</span>
