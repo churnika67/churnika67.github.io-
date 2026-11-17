@@ -1,19 +1,20 @@
-import { useEffect, useRef } from 'react'
-import { gsap, reduceMotion } from '../lib/scroll'
-import { projects, moreProjects } from '../data/content'
+import { useEffect, useRef, useState } from 'react'
+import { gsap, ScrollTrigger, reduceMotion } from '../lib/scroll'
+import { projects, moreProjects, domains } from '../data/content'
 import { Title, Arrow, useTilt } from './Bits'
 import { ProjectArt } from './Visuals'
 
-function Project({ p, i }) {
+function Project({ p, i, show }) {
   const tilt = useTilt(5)
   return (
-    <article className={`proj ${i % 2 ? 'flip' : ''}`} id={`case-${p.id}`} style={{ '--h': p.hue }}>
+    <article className={`proj ${i % 2 ? 'flip' : ''}`} id={`case-${p.id}`} style={{ '--h': p.hue }} hidden={!show}>
       <div className="proj-art" ref={tilt}>
         <ProjectArt p={p} single />
         <div className="proj-metric"><b>{p.metric.value}</b><span>{p.metric.label}</span></div>
       </div>
       <div className="proj-text">
         <span className="kicker">{p.kicker}</span>
+        <div className="dchips">{p.domains.map((d) => <span key={d}>{labelOf(d)}</span>)}</div>
         <h3>{p.name}</h3>
         <p className="proj-blurb">{p.blurb}</p>
         <p className="proj-result">{p.result}</p>
@@ -32,8 +33,24 @@ function Project({ p, i }) {
   )
 }
 
+const labelOf = (id) => domains.find((d) => d.id === id)?.label ?? id
+const count = (id) => id === 'all'
+  ? projects.length + moreProjects.length
+  : [...projects, ...moreProjects].filter((p) => p.domains.includes(id)).length
+
 export default function Cases() {
   const root = useRef(null)
+  const [filter, setFilter] = useState('all')
+  const match = (p) => filter === 'all' || p.domains.includes(filter)
+  const shown = projects.filter(match)
+  const more = moreProjects.filter(match)
+
+  // the section changes height, so recompute the pinned sections below it
+  useEffect(() => {
+    const t = setTimeout(() => ScrollTrigger.refresh(), 60)
+    if (!reduceMotion) gsap.fromTo(root.current.querySelectorAll('.proj:not([hidden]), .more li'), { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, stagger: 0.05, ease: 'expo.out', overwrite: true })
+    return () => clearTimeout(t)
+  }, [filter])
 
   useEffect(() => {
     if (reduceMotion) return
@@ -56,19 +73,28 @@ export default function Cases() {
     <section className="cases" id="projects" ref={root}>
       <div className="wrap cases-head">
         <Title>Things I’ve built</Title>
-        <p className="side">Five projects, each tested end to end. Open “How it works” for the details.</p>
+        <p className="side">Sorted by domain. Pick one, and open “How it works” on any project for the details.</p>
+      </div>
+      <div className="wrap">
+        <div className="tabs" role="tablist" aria-label="Filter projects by domain">
+          {domains.map((d) => (
+            <button key={d.id} role="tab" aria-selected={filter === d.id} className={filter === d.id ? 'on' : ''} onClick={() => setFilter(d.id)}>
+              {d.label} <em>{count(d.id)}</em>
+            </button>
+          ))}
+        </div>
       </div>
       <div className="wrap projs">
-        {projects.map((p, i) => <Project p={p} i={i} key={p.id} />)}
+        {projects.map((p) => <Project p={p} i={shown.indexOf(p)} show={match(p)} key={p.id} />)}
       </div>
 
-      <div className="wrap more">
-        <h3>Also built<span className="dot">.</span></h3>
+      <div className="wrap more" hidden={!more.length}>
+        <h3>{shown.length ? 'Also built' : 'Projects'}<span className="dot">.</span></h3>
         <ul>
-          {moreProjects.map((m) => (
+          {more.map((m) => (
             <li key={m.name}>
               <a href={m.link} target="_blank" rel="noreferrer">
-                <b>{m.name}</b><span>{m.what}</span><Arrow />
+                <b>{m.name}</b><span>{m.what} · {m.domains.map(labelOf).join(', ')}</span><Arrow />
               </a>
             </li>
           ))}

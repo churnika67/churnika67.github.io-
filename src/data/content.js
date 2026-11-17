@@ -103,6 +103,7 @@ export const experience = [
 export const projects = [
   {
     id: 'careflow',
+    domains: ['genai', 'software'],
     name: 'CareFlow AI',
     kicker: 'Healthcare AI · RAG',
     blurb: 'Grounded answers to Medicare policy and synthetic patient/claims questions, with citations and human review.',
@@ -121,6 +122,7 @@ export const projects = [
   },
   {
     id: 'ledgerguard',
+    domains: ['software'],
     name: 'LedgerGuard',
     kicker: 'Payments · Distributed systems',
     blurb: 'A double-entry payments ledger that survives 10,000 concurrent transfers without losing a cent.',
@@ -138,6 +140,7 @@ export const projects = [
   },
   {
     id: 'fetalscan',
+    domains: ['dl', 'ml'],
     name: 'FetalScan',
     kicker: 'Medical imaging · Deep learning',
     blurb: 'Classifies fetal ultrasound planes and measures head circumference from a single frame.',
@@ -155,6 +158,7 @@ export const projects = [
   },
   {
     id: 'citibike',
+    domains: ['data', 'ml'],
     name: 'Citi Bike Demand',
     kicker: 'Data engineering · ML',
     blurb: 'Predicts next-hour station demand so bikes and docks are where riders need them.',
@@ -171,6 +175,7 @@ export const projects = [
   },
   {
     id: 'navtrack',
+    domains: ['software'],
     name: 'NavTrack',
     kicker: 'C / C++ · Embedded',
     blurb: 'A GPS toolkit that parses raw NMEA bytes, rejects corrupt sentences and smooths the track.',
@@ -188,13 +193,23 @@ export const projects = [
   },
 ]
 
+// Domain tabs in the projects section, in display order.
+export const domains = [
+  { id: 'all', label: 'All' },
+  { id: 'ml', label: 'Machine Learning' },
+  { id: 'dl', label: 'Deep Learning' },
+  { id: 'genai', label: 'GenAI & LLMs' },
+  { id: 'data', label: 'Data Engineering' },
+  { id: 'software', label: 'Software Engineering' },
+]
+
 export const moreProjects = [
-  { name: 'Evently', what: 'React Native event app', link: 'https://github.com/churnika67/Evently' },
-  { name: 'Telco Churn', what: '16 tracked ML experiments', link: 'https://github.com/churnika67/Telco-customer-churn' },
-  { name: 'SQL Query Assistant', what: 'Plain-English to PostgreSQL', link: 'https://github.com/churnika67/customers' },
-  { name: 'Stress Identification', what: 'Real-time facial signals', link: 'https://github.com/churnika67/Cognitive-Stress-Identification-via-Facial-Signals' },
-  { name: 'Weather App', what: 'React + FastAPI + SQLite', link: 'https://github.com/churnika67/weather-app' },
-  { name: 'DeepSpace Workout', what: 'React fitness flow', link: 'https://github.com/churnika67/deepspace-smart-workout-buddy' },
+  { name: 'Evently', domains: ['software'], what: 'React Native event app', link: 'https://github.com/churnika67/Evently' },
+  { name: 'Telco Churn', domains: ['ml'], what: '16 tracked ML experiments', link: 'https://github.com/churnika67/Telco-customer-churn' },
+  { name: 'SQL Query Assistant', domains: ['genai'], what: 'Plain-English to PostgreSQL', link: 'https://github.com/churnika67/customers' },
+  { name: 'Stress Identification', domains: ['dl'], what: 'Real-time facial signals', link: 'https://github.com/churnika67/Cognitive-Stress-Identification-via-Facial-Signals' },
+  { name: 'Weather App', domains: ['software'], what: 'React + FastAPI + SQLite', link: 'https://github.com/churnika67/weather-app' },
+  { name: 'DeepSpace Workout', domains: ['software'], what: 'React fitness flow', link: 'https://github.com/churnika67/deepspace-smart-workout-buddy' },
 ]
 
 // The dial section: degrees and certifications.
