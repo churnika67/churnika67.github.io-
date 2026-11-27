@@ -62,7 +62,7 @@ export default function Hero({ ready }) {
     <section className="hero" id="top" ref={root}>
       <div className="hero-meta">
         <span>{profile.roles.join(' · ')}</span>
-        <span>M.S. Data Science · Dec 2026</span>
+        <span>M.S. Data Science · May 2027</span>
         <span>{profile.location}</span>
       </div>
 
@@ -80,7 +80,7 @@ export default function Hero({ ready }) {
               <span className="w" key={i}><span className="wi">{w}</span> </span>
             ))}
           </p>
-          <p className="band-note">Churnika Marappa Reddy · M.S. Data Science at the University at Buffalo, graduating Dec 2026. Scroll for the magic ↓</p>
+          <p className="band-note">Churnika Marappa Reddy · M.S. Data Science at the University at Buffalo, graduating May 2027. Scroll for the magic ↓</p>
         </div>
         <div className="band-b">
           <figure className="portrait">

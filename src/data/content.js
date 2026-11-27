@@ -52,7 +52,7 @@ export const experience = [
     hue: 255,
   },
   {
-    period: 'Aug 2026 – Oct 2026',
+    period: 'Aug 2026 – Present',
     org: 'Product Manager Accelerator',
     note: 'PMA Apply · Remote',
     role: 'Software Engineering Intern',
@@ -212,7 +212,7 @@ export const moreProjects = [
 // The dial section: degrees and certifications.
 export const journey = [
   { when: 'May 2025', title: 'B.Tech, Computer Science & Engineering', where: 'Amrita Vishwa Vidyapeetham, Coimbatore', kind: 'Degree' },
-  { when: 'Dec 2026', title: 'M.S., Engineering Science (Data Science)', where: 'University at Buffalo, SUNY · GPA 3.70', kind: 'Degree' },
+  { when: 'Aug 2025 – May 2027', title: 'M.S., Engineering Science (Data Science)', where: 'University at Buffalo, SUNY · GPA 3.70', kind: 'Degree' },
   { when: 'Certified', title: 'Databricks Fundamentals', where: 'Databricks', kind: 'Certification' },
   { when: 'Oct 2026', title: 'Generative AI Fundamentals', where: 'Databricks', kind: 'Certification' },
   { when: 'Nov 2026', title: 'AI Agent Fundamentals', where: 'Databricks', kind: 'Certification' },

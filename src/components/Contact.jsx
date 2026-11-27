@@ -78,7 +78,7 @@ export default function Contact() {
 
       <div className="wrap contact-grid">
         <div className="contact-left">
-          <p className="contact-lead">Hiring for data engineering, ML or software engineering? I graduate in December 2026 and I’m ready to build.</p>
+          <p className="contact-lead">Hiring for data engineering, ML or software engineering? I graduate in May 2027 and I’m ready to build.</p>
           <div className="contact-ctas">
             <Magnetic><a className="btn blue" href={`mailto:${profile.email}`} onClick={onEmail}>Email me <Arrow /></a></Magnetic>
           </div>
